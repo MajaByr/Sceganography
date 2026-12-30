@@ -63,4 +63,4 @@ Self-check of the algorithms (takes a few minutes): `uv run python app/test_algo
 * [An Image Steganographic Scheme Based on Pixel-Value Differencing and LSB Replacement Methods, 2004](03_pixel_value_differencing/pixel_value_differencing.ipynb)
 * [Principle and applications of BPCS-Steganography, 1998](04_bpcs_steganography/bpcs_steganography_en.ipynb)
 * [Edge Adaptive Image Steganography Based on LSB Matching Revisited, 2010](05_edge_adaptive_lsb/edge_adaptive_image_lsb.ipynb)
-* [KSX-LSB (Key-Scrambled XOR LSB), image hidden inside an image](06_KSX-LSB/06_KSX_LSB.ipynb) (notebook in Polish)
+* [KSX-LSB (Key-Scrambled XOR LSB), image hidden inside an image](06_KSX-LSB/06_KSX_LSB.ipynb)
