@@ -1,0 +1,417 @@
+# Theme: white background, navy as the accent, two greens.
+#:import hex kivy.utils.get_color_from_hex
+#:set NAVY hex("#14285a")
+#:set GREEN_DARK hex("#1f6f4a")
+#:set GREEN_LIGHT hex("#e3f4e8")
+#:set GREEN_MID hex("#8fd1a5")
+#:set WHITE hex("#ffffff")
+#:set ERROR hex("#b3261e")
+#:set ERROR_LIGHT hex("#fbe3e1")
+
+<Label>:
+    color: NAVY
+
+<FlatButton@Button>:
+    background_normal: ""
+    background_down: ""
+    background_disabled_normal: ""
+    background_color: 0, 0, 0, 0
+    fill: NAVY
+    color: WHITE
+    disabled_color: WHITE
+    bold: True
+    size_hint_y: None
+    height: dp(38)
+    canvas.before:
+        Color:
+            rgba: GREEN_MID if self.disabled else (GREEN_DARK if self.state == "down" else (self.fill or NAVY))
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(9)]
+
+<SecondaryButton@FlatButton>:
+    fill: GREEN_DARK
+
+<TabButton@ToggleButton>:
+    group: "tabs"
+    allow_no_selection: False
+    background_normal: ""
+    background_down: ""
+    background_color: 0, 0, 0, 0
+    bold: True
+    color: WHITE if self.state == "down" else NAVY
+    canvas.before:
+        Color:
+            rgba: GREEN_DARK if self.state == "down" else GREEN_LIGHT
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(9), dp(9), 0, 0]
+
+<ThemedSpinner@Spinner>:
+    background_normal: ""
+    background_down: ""
+    background_color: 0, 0, 0, 0
+    color: NAVY
+    size_hint_y: None
+    height: dp(36)
+    canvas.before:
+        Color:
+            rgba: GREEN_MID
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(9)]
+
+<SpinnerOption>:
+    background_normal: ""
+    background_down: ""
+    background_color: GREEN_DARK if self.state == "down" else GREEN_LIGHT
+    color: WHITE if self.state == "down" else NAVY
+    height: dp(32)
+
+<TextBox@TextInput>:
+    background_normal: ""
+    background_active: ""
+    background_color: GREEN_LIGHT
+    foreground_color: NAVY
+    disabled_foreground_color: NAVY
+    hint_text_color: GREEN_DARK
+    cursor_color: NAVY
+    selection_color: 0.12, 0.44, 0.29, 0.3
+    padding: dp(9), dp(9)
+
+<SectionTitle@Label>:
+    bold: True
+    color: GREEN_DARK
+    size_hint_y: None
+    height: dp(24)
+    text_size: self.size
+    halign: "left"
+    valign: "bottom"
+
+<Hint@Label>:
+    size_hint_y: None
+    height: dp(28)
+    font_size: "13sp"
+    text_size: self.size
+    halign: "left"
+    valign: "middle"
+
+<ImagePicker@BoxLayout>:
+    size_hint_y: None
+    height: dp(36)
+    spacing: dp(8)
+    ThemedSpinner:
+        id: spinner
+    SecondaryButton:
+        id: load_button
+        text: "Z pliku"
+        size_hint_x: 0.45
+        height: dp(36)
+
+<ParameterRow@BoxLayout>:
+    size_hint_y: None
+    height: dp(36)
+    spacing: dp(8)
+    Hint:
+        id: label
+        height: dp(36)
+    TextBox:
+        id: value
+        multiline: False
+        size_hint_x: 0.45
+
+<ImageCard@BoxLayout>:
+    viewer: None
+    orientation: "vertical"
+    padding: dp(8)
+    spacing: dp(4)
+    canvas.before:
+        Color:
+            rgba: GREEN_LIGHT
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(12)]
+    BoxLayout:
+        size_hint_y: None
+        height: dp(28)
+        spacing: dp(4)
+        SectionTitle:
+            id: title
+            height: dp(28)
+            valign: "middle"
+        FlatButton:
+            text: "−"
+            size_hint_x: None
+            width: dp(32)
+            height: dp(28)
+            on_release: root.viewer.zoom(1 / 1.5)
+        FlatButton:
+            text: "+"
+            size_hint_x: None
+            width: dp(32)
+            height: dp(28)
+            on_release: root.viewer.zoom(1.5)
+        FlatButton:
+            text: "Reset"
+            size_hint_x: None
+            width: dp(58)
+            height: dp(28)
+            on_release: root.viewer.reset()
+    BoxLayout:
+        id: holder
+
+<AlgorithmPanel>:
+    padding: dp(14)
+    spacing: dp(16)
+
+    BoxLayout:
+        orientation: "vertical"
+        size_hint_x: None
+        width: dp(330)
+        spacing: dp(7)
+        SectionTitle:
+            text: "Obraz nośny"
+        ImagePicker:
+            id: cover_picker
+        SectionTitle:
+            id: payload_title
+            text: "Tekst do ukrycia"
+        BoxLayout:
+            id: payload_box
+            orientation: "vertical"
+            spacing: dp(8)
+        SectionTitle:
+            text: "Parametry"
+        BoxLayout:
+            id: parameters_box
+            orientation: "vertical"
+            spacing: dp(6)
+            size_hint_y: None
+            height: self.minimum_height
+        Label:
+            id: status
+            color: ERROR
+            size_hint_y: None
+            text_size: self.width, None
+            height: max(dp(40), self.texture_size[1])
+        FlatButton:
+            id: hide_button
+            text: "Ukryj informację"
+            height: dp(46)
+            on_release: root.hide()
+
+    BoxLayout:
+        id: results
+        orientation: "vertical"
+        spacing: dp(8)
+        Label:
+            id: algorithm_name
+            font_size: "22sp"
+            bold: True
+            size_hint_y: None
+            height: dp(34)
+            text_size: self.size
+            halign: "left"
+            valign: "middle"
+        GridLayout:
+            id: viewers
+            cols: 2
+            spacing: dp(12)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(38)
+            spacing: dp(12)
+            Label:
+                id: psnr
+                bold: True
+                font_size: "18sp"
+                text_size: self.size
+                halign: "left"
+                valign: "middle"
+            SecondaryButton:
+                id: export_button
+                text: "Eksportuj"
+                size_hint_x: None
+                width: dp(160)
+                on_release: root.export()
+        SectionTitle:
+            text: "Dane potrzebne do odczytu (poza obrazem)"
+        TextBox:
+            id: side_info
+            readonly: True
+            size_hint_y: None
+            height: dp(74)
+            font_size: "13sp"
+        Label:
+            id: verdict
+            matches: True
+            bold: True
+            color: GREEN_DARK if self.matches else ERROR
+            size_hint_y: None
+            height: dp(24)
+            text_size: self.size
+            halign: "left"
+            valign: "middle"
+        BoxLayout:
+            id: text_result
+            size_hint_y: None
+            height: dp(110)
+            TextBox:
+                id: extracted_text
+                neutral_color: GREEN_LIGHT
+                match_color: GREEN_MID
+                mismatch_color: ERROR_LIGHT
+                hint_text: "Tutaj pojawi się odczytany tekst"
+                readonly: True
+
+<RootLayout@BoxLayout>:
+    orientation: "vertical"
+    BoxLayout:
+        size_hint_y: None
+        height: dp(56)
+        padding: dp(18), dp(9)
+        canvas.before:
+            Color:
+                rgba: NAVY
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "Sceganography"
+            color: WHITE
+            bold: True
+            font_size: "22sp"
+            text_size: self.size
+            halign: "left"
+            valign: "middle"
+        SecondaryButton:
+            text: "Odczytaj z eksportu"
+            size_hint_x: None
+            width: dp(200)
+            on_release: app.open_export()
+        Widget:
+            size_hint_x: None
+            width: dp(10)
+        SecondaryButton:
+            text: "Help"
+            size_hint_x: None
+            width: dp(100)
+            on_release: app.show_help()
+    BoxLayout:
+        id: tabs
+        size_hint_y: None
+        height: dp(48)
+        padding: dp(14), dp(8), dp(14), 0
+        spacing: dp(5)
+    Widget:
+        size_hint_y: None
+        height: dp(3)
+        canvas:
+            Color:
+                rgba: GREEN_DARK
+            Rectangle:
+                pos: self.pos
+                size: self.size
+    ScreenManager:
+        id: screens
+
+<DialogCard@BoxLayout>:
+    orientation: "vertical"
+    padding: dp(16)
+    spacing: dp(10)
+    canvas.before:
+        Color:
+            rgba: WHITE
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(14)]
+
+<HelpPopup@ModalView>:
+    size_hint: 0.75, 0.85
+    background: ""
+    background_color: 0, 0, 0, 0
+    overlay_color: 0.08, 0.16, 0.35, 0.6
+    DialogCard:
+        ScrollView:
+            bar_width: dp(8)
+            bar_color: GREEN_DARK
+            scroll_type: ["bars", "content"]
+            Label:
+                id: body
+                markup: True
+                size_hint_y: None
+                height: self.texture_size[1]
+                text_size: self.width - dp(20), None
+        FlatButton:
+            text: "Zamknij"
+            on_release: root.dismiss()
+
+<FileDialog>:
+    size_hint: 0.6, 0.8
+    background: ""
+    background_color: 0, 0, 0, 0
+    overlay_color: 0.08, 0.16, 0.35, 0.6
+
+<FileRow@Button>:
+    background_normal: ""
+    background_down: ""
+    background_color: GREEN_MID if self.state == "down" else GREEN_LIGHT
+    color: NAVY
+    text_size: self.width - dp(24), None
+    halign: "left"
+    shorten: True
+
+<FileDialogContent@DialogCard>:
+    dialog: None
+    SectionTitle:
+        id: title
+    BoxLayout:
+        size_hint_y: None
+        height: dp(36)
+        spacing: dp(8)
+        SecondaryButton:
+            text: "W górę"
+            size_hint_x: None
+            width: dp(100)
+            height: dp(36)
+            on_release: root.dialog.go_up()
+        Hint:
+            id: path
+            height: dp(36)
+            shorten: True
+            shorten_from: "left"
+    RecycleView:
+        id: files
+        viewclass: "FileRow"
+        bar_width: dp(8)
+        bar_color: GREEN_DARK
+        scroll_type: ["bars", "content"]
+        RecycleBoxLayout:
+            orientation: "vertical"
+            default_size: None, dp(32)
+            default_size_hint: 1, None
+            size_hint_y: None
+            height: self.minimum_height
+            spacing: dp(2)
+    BoxLayout:
+        id: confirm_row
+        size_hint_y: None
+        height: dp(38)
+        spacing: dp(8)
+        TextBox:
+            id: filename
+            multiline: False
+        FlatButton:
+            id: confirm_button
+            text: "Zapisz"
+            size_hint_x: None
+            width: dp(110)
+            on_release: root.dialog.confirm()
+    SecondaryButton:
+        text: "Anuluj"
+        on_release: root.dialog.dismiss()
