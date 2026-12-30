@@ -26,7 +26,7 @@ from widgets import FileDialog
 
 
 class SceganographyApp(App):
-    title = "Sceganography"
+    title = "Steganografia i Cyfrowe Znaki Wodne"
 
     def build(self):
         Window.clearcolor = (1, 1, 1, 1)

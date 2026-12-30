@@ -94,7 +94,7 @@ class AlgorithmPanel(BoxLayout):
             self.ids.parameters_box.add_widget(row)
 
     def _build_viewers(self):
-        titles = {"cover": "Obraz surowy", "stego": "Z osadzoną informacją"}
+        titles = {"cover": "Obraz wejściowy", "stego": "Z osadzoną informacją"}
         if self.hides_image:
             titles |= {"secret": "Tajny obraz (po dopasowaniu)", "recovered": "Odczytany obraz"}
         for name, title in titles.items():
@@ -205,7 +205,7 @@ class AlgorithmPanel(BoxLayout):
         verdict = "Odczyt zgodny z oryginałem" if matches else "Odczyt RÓŻNI SIĘ od oryginału"
         if extraction.restored_cover is not None:
             restored = np.array_equal(extraction.restored_cover, cover)
-            verdict += " · obraz surowy odtworzony" if restored else " · obraz surowy NIE odtworzony"
+            verdict += " · obraz wejściowy odtworzony" if restored else " · obraz wejściowy NIE odtworzony"
         self.ids.verdict.text = verdict
         self.ids.verdict.matches = matches
         self.ids.status.text = ""
@@ -262,7 +262,7 @@ class AlgorithmPanel(BoxLayout):
         verdict = f"Odczytano z {source_name} (brak oryginału do porównania)"
         if extraction.restored_cover is not None:
             self._show_psnr(extraction.restored_cover)
-            verdict += " · obraz surowy odtworzony"
+            verdict += " · obraz wejściowy odtworzony"
         self.ids.verdict.matches = True
         self.ids.verdict.text = verdict
 
