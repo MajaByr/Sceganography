@@ -1,6 +1,7 @@
 """Built-in images and texts, plus loading of user images."""
 
 import numpy as np
+from matplotlib import cbook
 from PIL import Image, ImageOps
 from skimage import data
 
@@ -12,10 +13,32 @@ def to_app_image(array):
     return array
 
 
+def to_uint8(array):
+    """Library samples also come as booleans, floats in 0..1 and RGBA."""
+    if array.dtype == bool:
+        return array.astype(np.uint8) * 255
+    if array.dtype.kind == "f":
+        return np.round(np.clip(array, 0, 1) * 255).astype(np.uint8)
+    if array.ndim == 3:
+        return array[..., :3]  # transparency is ignored
+    return array
+
+
 def checkerboard():
     return (data.checkerboard() > 127).astype(np.uint8) * 255
 
 
+def matplotlib_picture(file_name):
+    with Image.open(cbook.get_sample_data(file_name, asfileobj=False)) as image:
+        return np.array(image.convert("RGB"))
+
+
+def magnetic_resonance():
+    raw = cbook.get_sample_data("s1045.ima.gz").read()
+    return np.frombuffer(raw, dtype=">u2").reshape(256, 256).astype(np.uint8)
+
+
+# all of them are installed with the libraries, nothing is downloaded
 SAMPLE_IMAGES = {
     "checkerboard": checkerboard,
     "coffee": data.coffee,
@@ -27,11 +50,31 @@ SAMPLE_IMAGES = {
     "coins": data.coins,
     "immunohistochemistry": data.immunohistochemistry,
     "hubble_deep_field": data.hubble_deep_field,
+    "face (25x25)": lambda: data.lfw_subset()[0],
+    "microaneurysms": data.microaneurysms,
+    "minduka_icon": lambda: matplotlib_picture("Minduka_Present_Blue_Pack.png"),
+    "matplotlib_logo": lambda: matplotlib_picture("logo2.png"),
+    "text": data.text,
+    "page": data.page,
+    "clock": data.clock,
+    "mri": magnetic_resonance,
+    "horse": data.horse,
+    "colorwheel": data.colorwheel,
+    "shepp_logan_phantom": data.shepp_logan_phantom,
+    "grace_hopper": lambda: matplotlib_picture("grace_hopper.jpg"),
+    "cell": data.cell,
+    "scikit_image_logo": data.logo,
+    "brick": data.brick,
+    "grass": data.grass,
+    "gravel": data.gravel,
+    "binary_blobs": data.binary_blobs,
+    "motorcycle": lambda: data.stereo_motorcycle()[0],
+    "retina": data.retina,
 }
 
 
 def load_sample(name):
-    return to_app_image(SAMPLE_IMAGES[name]())
+    return to_app_image(to_uint8(SAMPLE_IMAGES[name]()))
 
 
 def load_image(path):

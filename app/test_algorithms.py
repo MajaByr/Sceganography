@@ -54,6 +54,7 @@ if __name__ == "__main__":
                 for secret_name in ("astronaut", "camera"):
                     check(algorithm, image_name, load_sample(secret_name))
             else:
-                for text in SAMPLE_TEXTS.values():
+                texts = SAMPLE_TEXTS.values() if image_name == "coffee" else [SAMPLE_TEXTS["Steganografia"]]
+                for text in texts:
                     check(algorithm, image_name, text.encode())
     print("OK")

@@ -96,7 +96,7 @@ class AlgorithmPanel(BoxLayout):
     def _build_viewers(self):
         titles = {"cover": "Obraz wejściowy", "stego": "Z osadzoną informacją"}
         if self.hides_image:
-            titles |= {"secret": "Tajny obraz (po dopasowaniu)", "recovered": "Odczytany obraz"}
+            titles |= {"secret": "Tajny obraz", "recovered": "Odczytany obraz"}
         for name, title in titles.items():
             card = Factory.ImageCard()
             viewer = ZoomableImage()

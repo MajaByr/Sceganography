@@ -2,7 +2,7 @@
 
 
 def _title(text):
-    return f"[size=20sp][b][color=1f6f4a]{text}[/color][/b][/size]"
+    return f"[size=26sp][b][color=1f6f4a]{text}[/color][/b][/size]"
 
 
 _SECTIONS = {

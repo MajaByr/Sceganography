@@ -7,10 +7,10 @@ from kivy.config import Config
 # must be set before the window is created
 Config.set("input", "mouse", "mouse,disable_multitouch")
 Config.set("kivy", "exit_on_escape", "0")
-Config.set("graphics", "width", "1360")
-Config.set("graphics", "height", "860")
-Config.set("graphics", "minimum_width", "1100")
-Config.set("graphics", "minimum_height", "700")
+Config.set("graphics", "width", "1600")
+Config.set("graphics", "height", "960")
+Config.set("graphics", "minimum_width", "1280")
+Config.set("graphics", "minimum_height", "760")
 
 from kivy.app import App
 from kivy.core.window import Window

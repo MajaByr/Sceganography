@@ -8,8 +8,15 @@
 #:set ERROR hex("#b3261e")
 #:set ERROR_LIGHT hex("#fbe3e1")
 
+# Font sizes are chosen to stay readable on large screens.
 <Label>:
     color: NAVY
+    font_size: "18sp"
+
+<DropDown>:
+    bar_width: dp(8)
+    bar_color: GREEN_DARK
+    scroll_type: ["bars", "content"]
 
 <FlatButton@Button>:
     background_normal: ""
@@ -21,7 +28,7 @@
     disabled_color: WHITE
     bold: True
     size_hint_y: None
-    height: dp(38)
+    height: dp(46)
     canvas.before:
         Color:
             rgba: GREEN_MID if self.disabled else (GREEN_DARK if self.state == "down" else (self.fill or NAVY))
@@ -55,7 +62,7 @@
     background_color: 0, 0, 0, 0
     color: NAVY
     size_hint_y: None
-    height: dp(36)
+    height: dp(44)
     canvas.before:
         Color:
             rgba: GREEN_MID
@@ -69,7 +76,7 @@
     background_down: ""
     background_color: GREEN_DARK if self.state == "down" else GREEN_LIGHT
     color: WHITE if self.state == "down" else NAVY
-    height: dp(32)
+    height: dp(40)
 
 <TextBox@TextInput>:
     background_normal: ""
@@ -81,27 +88,28 @@
     cursor_color: NAVY
     selection_color: 0.12, 0.44, 0.29, 0.3
     padding: dp(9), dp(9)
+    font_size: "18sp"
 
 <SectionTitle@Label>:
     bold: True
     color: GREEN_DARK
     size_hint_y: None
-    height: dp(24)
+    height: dp(30)
     text_size: self.size
     halign: "left"
     valign: "bottom"
 
 <Hint@Label>:
     size_hint_y: None
-    height: dp(28)
-    font_size: "13sp"
+    height: dp(36)
+    font_size: "16sp"
     text_size: self.size
     halign: "left"
     valign: "middle"
 
 <ImagePicker@BoxLayout>:
     size_hint_y: None
-    height: dp(36)
+    height: dp(44)
     spacing: dp(8)
     ThemedSpinner:
         id: spinner
@@ -109,15 +117,15 @@
         id: load_button
         text: "Z pliku"
         size_hint_x: 0.45
-        height: dp(36)
+        height: dp(44)
 
 <ParameterRow@BoxLayout>:
     size_hint_y: None
-    height: dp(36)
+    height: dp(44)
     spacing: dp(8)
     Hint:
         id: label
-        height: dp(36)
+        height: dp(44)
     TextBox:
         id: value
         multiline: False
@@ -137,29 +145,29 @@
             radius: [dp(12)]
     BoxLayout:
         size_hint_y: None
-        height: dp(28)
+        height: dp(36)
         spacing: dp(4)
         SectionTitle:
             id: title
-            height: dp(28)
+            height: dp(36)
             valign: "middle"
         FlatButton:
             text: "−"
             size_hint_x: None
-            width: dp(32)
-            height: dp(28)
+            width: dp(40)
+            height: dp(36)
             on_release: root.viewer.zoom(1 / 1.5)
         FlatButton:
             text: "+"
             size_hint_x: None
-            width: dp(32)
-            height: dp(28)
+            width: dp(40)
+            height: dp(36)
             on_release: root.viewer.zoom(1.5)
         FlatButton:
             text: "Reset"
             size_hint_x: None
-            width: dp(58)
-            height: dp(28)
+            width: dp(72)
+            height: dp(36)
             on_release: root.viewer.reset()
     BoxLayout:
         id: holder
@@ -171,7 +179,7 @@
     BoxLayout:
         orientation: "vertical"
         size_hint_x: None
-        width: dp(330)
+        width: dp(390)
         spacing: dp(7)
         SectionTitle:
             text: "Obraz nośny"
@@ -201,7 +209,7 @@
         FlatButton:
             id: hide_button
             text: "Ukryj informację"
-            height: dp(46)
+            height: dp(52)
             on_release: root.hide()
 
     BoxLayout:
@@ -210,10 +218,10 @@
         spacing: dp(8)
         Label:
             id: algorithm_name
-            font_size: "22sp"
+            font_size: "28sp"
             bold: True
             size_hint_y: None
-            height: dp(34)
+            height: dp(40)
             text_size: self.size
             halign: "left"
             valign: "middle"
@@ -223,12 +231,12 @@
             spacing: dp(12)
         BoxLayout:
             size_hint_y: None
-            height: dp(38)
+            height: dp(46)
             spacing: dp(12)
             Label:
                 id: psnr
                 bold: True
-                font_size: "18sp"
+                font_size: "22sp"
                 text_size: self.size
                 halign: "left"
                 valign: "middle"
@@ -236,7 +244,7 @@
                 id: export_button
                 text: "Eksportuj"
                 size_hint_x: None
-                width: dp(160)
+                width: dp(190)
                 on_release: root.export()
         SectionTitle:
             text: "Dane potrzebne do odczytu (poza obrazem)"
@@ -244,22 +252,22 @@
             id: side_info
             readonly: True
             size_hint_y: None
-            height: dp(74)
-            font_size: "13sp"
+            height: dp(80)
+            font_size: "16sp"
         Label:
             id: verdict
             matches: True
             bold: True
             color: GREEN_DARK if self.matches else ERROR
             size_hint_y: None
-            height: dp(24)
-            text_size: self.size
+            text_size: self.width, None
+            height: max(dp(30), self.texture_size[1])
             halign: "left"
             valign: "middle"
         BoxLayout:
             id: text_result
             size_hint_y: None
-            height: dp(110)
+            height: dp(120)
             TextBox:
                 id: extracted_text
                 neutral_color: GREEN_LIGHT
@@ -272,8 +280,8 @@
     orientation: "vertical"
     BoxLayout:
         size_hint_y: None
-        height: dp(56)
-        padding: dp(18), dp(9)
+        height: dp(68)
+        padding: dp(18), dp(11)
         canvas.before:
             Color:
                 rgba: NAVY
@@ -284,14 +292,14 @@
             text: "Steganografia i Cyfrowe Znaki Wodne"
             color: WHITE
             bold: True
-            font_size: "22sp"
+            font_size: "30sp"
             text_size: self.size
             halign: "left"
             valign: "middle"
         SecondaryButton:
             text: "Odczytaj z eksportu"
             size_hint_x: None
-            width: dp(200)
+            width: dp(250)
             on_release: app.open_export()
         Widget:
             size_hint_x: None
@@ -299,12 +307,12 @@
         SecondaryButton:
             text: "Help"
             size_hint_x: None
-            width: dp(100)
+            width: dp(120)
             on_release: app.show_help()
     BoxLayout:
         id: tabs
         size_hint_y: None
-        height: dp(48)
+        height: dp(58)
         padding: dp(14), dp(8), dp(14), 0
         spacing: dp(5)
     Widget:
@@ -372,17 +380,17 @@
         id: title
     BoxLayout:
         size_hint_y: None
-        height: dp(36)
+        height: dp(44)
         spacing: dp(8)
         SecondaryButton:
             text: "W górę"
             size_hint_x: None
-            width: dp(100)
-            height: dp(36)
+            width: dp(120)
+            height: dp(44)
             on_release: root.dialog.go_up()
         Hint:
             id: path
-            height: dp(36)
+            height: dp(44)
             shorten: True
             shorten_from: "left"
     RecycleView:
@@ -393,7 +401,7 @@
         scroll_type: ["bars", "content"]
         RecycleBoxLayout:
             orientation: "vertical"
-            default_size: None, dp(32)
+            default_size: None, dp(40)
             default_size_hint: 1, None
             size_hint_y: None
             height: self.minimum_height
@@ -401,7 +409,7 @@
     BoxLayout:
         id: confirm_row
         size_hint_y: None
-        height: dp(38)
+        height: dp(46)
         spacing: dp(8)
         TextBox:
             id: filename
@@ -410,7 +418,7 @@
             id: confirm_button
             text: "Zapisz"
             size_hint_x: None
-            width: dp(110)
+            width: dp(130)
             on_release: root.dialog.confirm()
     SecondaryButton:
         text: "Anuluj"

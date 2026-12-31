@@ -47,14 +47,14 @@ or, with the virtual environment activated, `python3 app/main.py`.
 ### Usage
 
 1. Pick a tab with an algorithm.
-2. Choose a cover image: one of 10 samples, or your own file (`Z pliku`).
+2. Choose a cover image: one of 30 samples, or your own file (`Z pliku`).
 3. Choose one of 10 sample texts or type your own. In the `KSX-LSB` tab you choose a secret image instead.
 4. Adjust the parameters if needed and click `Ukryj informację` (hide information).
 5. Compare the original and marked images (zoom with the mouse wheel), check the PSNR, the data needed for extraction and the text read back (green: matches, red: differs).
 6. `Eksportuj` saves a new directory with `stego.png`, `parameters.txt` and, for some algorithms, position lists. The key is stored in plain text.
 7. `Odczytaj z eksportu` reads the information back from such a directory.
 
-Self-check of the algorithms (takes a few minutes): `uv run python app/test_algorithms.py`
+Self-check of the algorithms (takes about a minute): `uv run python app/test_algorithms.py`
 
 ## Implemented Algorithms
 
